@@ -1,2 +1,285 @@
 <!DOCTYPE html>
-working on this page :p
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Projects</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C8A42A;
+      --cream: #F0EDE6;
+      --dark: #1a1a1a;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--mono);
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── GOLD DIVIDER ── */
+    #divider {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--gold);
+      z-index: 100;
+    }
+
+    /* ── PAGE HEADER ── */
+    #page-header {
+      background: var(--cream);
+      padding: 80px 10% 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    #page-title {
+      font-family: var(--mono);
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .back-link {
+      font-family: var(--mono);
+      font-size: clamp(14px, 1.8vw, 19px);
+      font-weight: 700;
+      color: #0000ee;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ── PROJECTS TIMELINE ── */
+    #projects {
+      background: var(--cream);
+      padding: 20px 10% 100px;
+    }
+
+    .timeline-track {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 0;
+      width: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .project-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 600px) minmax(0, 420px);
+      column-gap: 64px;
+      align-items: start;
+      margin-bottom: 80px;
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 3px solid var(--gold);
+    }
+
+    .project-date {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .project-title {
+      font-family: var(--mono);
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .project-role {
+      font-family: var(--mono);
+      font-size: clamp(14px, 1.5vw, 16px);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .project-desc {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(14px, 1.4vw, 16px);
+      line-height: 1.75;
+      color: #444;
+    }
+
+    .project-links {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: clamp(13px, 1.4vw, 15px);
+      font-weight: 700;
+    }
+
+    .project-links a {
+      color: #0000ee;
+      text-decoration: none;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    .project-media {
+      width: 100%;
+    }
+
+    .project-media img {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border: 2px solid var(--gold);
+      background: #e5e1d8;
+    }
+
+    /* ── GOLD BANNER FOOTER ── */
+    #gold-banner {
+      background: var(--gold);
+      color: var(--cream);
+      padding: 40px 10%;
+    }
+
+    #gold-banner p {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(15px, 2vw, 24px);
+      line-height: 1.2;
+    }
+
+    @media (max-width: 860px) {
+      .project-item {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 24px;
+      }
+
+      .project-media img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="divider"></div>
+
+  <header id="page-header">
+    <h1 id="page-title">Art Projects</h1>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </header>
+
+  <main id="projects">
+    <div class="timeline-track">
+
+      <!-- ENTRY 1 -->
+      <article class="project-item">
+        <div class="project-content">
+          <div class="project-date">September '26 - Present</div>
+          <h2 class="project-title">Yeah Sandwich (Improv Group)</h2>
+          <div class="project-role">Founder and President</div>
+          <p class="project-desc">
+            Designing and managing meetings, organizing shows for improvised comedy.
+          </p>
+        </div>
+        <div class="project-media">
+          <img src="sandwich.jpg" alt="Yeah Sandwich Improv Group">
+        </div>
+      </article>
+
+      <!-- ENTRY 2 -->
+      <article class="project-item">
+        <div class="project-content">
+          <div class="project-date">October 2, 2026</div>
+          <h2 class="project-title">Watching Paint Dry</h2>
+          <div class="project-role">Primary Organizer of this event, Board Member of UMD Philosophy Club</div>
+          <p class="project-desc">
+            Setup infrastructure for a philosophical forum to watch paint dry. Including booking venue, arranging paint, setting up live camera feed, and recording.
+          </p>
+          <div class="project-links">
+            <a href="https://www.instagram.com/philosophyterps/", target="_blank">Club Instagram</a>
+          </div>
+        </div>
+        <div class="project-media">
+          <img src="paintdry.jpeg" alt="Watching Paint Dry Event">
+        </div>
+      </article>
+
+      <!-- ENTRY 3 -->
+      <article class="project-item">
+        <div class="project-content">
+          <div class="project-date">October 1, 2026</div>
+          <h2 class="project-title">Luminance Mapping Art</h2>
+          <p class="project-desc">
+            Python programming for dividing preexisting images into patches and rearranging them to match the luminance of a different image. Inspired by experiments in solving puzzles "incorrectly".
+          </p>
+          <div class="project-links">
+            <!--<a href="#">Read More</a> and <a href="#">Github</a> ADD STUFF HERE-->
+          </div>
+        </div>
+        <div class="project-media">
+          <img src="jigsaw.png" alt="Luminance Mapping Art">
+        </div>
+      </article>
+
+      <!-- ENTRY 4 -->
+      <article class="project-item">
+        <div class="project-content">
+          <div class="project-date">2022 - 2024</div>
+          <h2 class="project-title">Blender Art</h2>
+          <p class="project-desc">
+            Artwork made in 3D Modeling software Blender.
+          </p>
+          <div class="project-links">
+            Complete collection of works on <a href="https://www.instagram.com/sanilately/" target="_blank">Instagram</a>.
+          </div>
+        </div>
+        <div class="project-media">
+          <img src="blender.png" alt="Blender 3D Art">
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer id="gold-banner">
+    <p>Sanil Arora &mdash; 2026</p>
+  </footer>
+
+</body>
+</html>
